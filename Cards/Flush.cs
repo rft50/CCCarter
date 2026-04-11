@@ -32,7 +32,11 @@ public class Flush : Card, IRegisterable
         actions.Add(new ACardCost
         {
             actions = [
-                new ADrawManyOfColor { count = upgrade == Upgrade.B ? 5 : 3 }
+                new ADrawManyOfColor
+                {
+                    count = upgrade == Upgrade.B ? 5 : 3,
+                    
+                }
             ]
         });
 

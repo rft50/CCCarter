@@ -1,7 +1,7 @@
 ﻿{
   "character": {
     "name": "Carter",
-    "desc": "<c=00ffff>CARTER</c>\nA magician who performs card tricks. Specializes in drawing cards and deck control."
+    "desc": "<c=e075ff>CARTER</c>\nA magician who performs card tricks. Specializes in drawing cards and deck control."
   },
   "status": {
     "stack": {
@@ -89,10 +89,14 @@
     },
     "HatTrick": {
       "name": "Hat Trick",
-      "desc": "Attack for <c=attack>{{damage}}</c>. Return to hand after playing {{limit}} in a turn. ({{count}}/{{limit}})"
+      "desc": "Attack for <c=attack>{{damage}}</c>. Return to hand after playing {{limit}} cards in a turn. ({{count}}/{{limit}})"
     },
     "SleightOfHand": {
       "name": "Sleight of Hand"
+    },
+    "CarterEXE": {
+      "name": "Carter.EXE",
+      "desc": "Add 1 of {{count}} <c=cardtrait>discount, temp</c> <c=e075ff>Carter</c> cards to your hand."
     }
   },
   "artifact": {
@@ -122,7 +126,7 @@
     },
     "LightAsAFeather": {
       "name": "LIGHT AS A FEATHER",
-      "desc": "All cards gain Lighten. Whenever you play a Lighten card that costs 0, Exhaust it."
+      "desc": "All cards gain <c=cardtrait>lighten</c>. Whenever you play a <c=cardtrait>lighten</c> card that costs 0, <c=cardtrait>exhaust</c> it."
     },
     "TrickDeck": {
       "name": "TRICK DECK",
@@ -135,7 +139,7 @@
       },
       "Riggs": {
         "name": "GOLD CARD",
-        "desc": "Whenever you play a Riggs card and a Carder card in the same turn, gain 1 <c=status>DRAW NEXT TURN</c>."
+        "desc": "Whenever you play a Riggs card and a Carter card in the same turn, gain 1 <c=status>DRAW NEXT TURN</c>."
       },
       "Peri": {
         "name": "GUN OIL",

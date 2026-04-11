@@ -1,6 +1,6 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
-using Carter.Actions;
 using HarmonyLib;
 using Nanoray.PluginManager;
 using Nickel;
@@ -52,5 +52,19 @@ public class LightAsAFeather : Artifact, IRegisterable
             exhaustNoMatterWhat = true;
             artifact.Pulse();
         }
+    }
+
+    public override List<Tooltip> GetExtraTooltips()
+    {
+        return
+        [
+            new GlossaryTooltip("kelsey.lighten")
+            {
+                Icon = ModEntry.Instance.LightenTraitSpr,
+                Title = ModEntry.Instance.Localizations.Localize(["traits", "lighten", "name"]),
+                TitleColor = Colors.cardtrait,
+                Description = ModEntry.Instance.Localizations.Localize(["traits", "lighten", "desc"])
+            }
+        ];
     }
 }

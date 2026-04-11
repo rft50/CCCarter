@@ -53,7 +53,8 @@ public class ExhaustResource : IKokoroApi.IV2.IActionCostsApi.IResource
     public string ResourceKey => "Carter::Exhaust";
     public int GetCurrentResourceAmount(State state, Combat combat)
     {
-        return combat.hand.Count - 1;
+        var currentCard = ModEntry.Instance.Helper.ModData.ObtainModData<int?>(combat, "Card");
+        return combat.hand.Count(c => c.uuid != currentCard);
     }
 
     public void Pay(State state, Combat combat, int amount)

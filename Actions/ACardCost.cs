@@ -99,6 +99,7 @@ public class ACardCostPayment : CardAction
         if (mode == CardDestination.Exhaust)
         {
             c.SendCardToExhaust(s, selectedCard);
+            selectedCard.ExhaustFX();
         }
         else if (mode == CardDestination.Discard)
         {

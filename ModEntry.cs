@@ -38,8 +38,7 @@ internal class ModEntry : SimpleMod
      * In theory only one collection could be used, containing all registerable types, but it is seperated this way for ease of organization.
      */
 
-    internal Spr intentCardSpr;
-    internal Spr lightenTraitSpr;
+    internal Spr LightenTraitSpr;
 
     private static List<Type> CarterCommonCardTypes = [
         typeof(ShuffleStep),
@@ -74,7 +73,8 @@ internal class ModEntry : SimpleMod
         CarterCommonCardTypes
             .Concat(CarterUncommonCardTypes)
             .Concat(CarterRareCardTypes)
-            .Concat(CarterSpecialCardTypes);
+            .Concat(CarterSpecialCardTypes)
+            .Append(typeof(CarterExe));
 
     private static List<Type> CarterCommonArtifacts = [
         typeof(ColorfulSequins),
@@ -124,16 +124,16 @@ internal class ModEntry : SimpleMod
             new CurrentLocaleOrEnglishLocalizationProvider<IReadOnlyList<string>>(AnyLocalizations)
         );
 
-        Spr lightenTraitSpr = RegisterSprite(package, "assets/icon/lighten.png").Sprite;
+        LightenTraitSpr = RegisterSprite(package, "assets/icon/lighten.png").Sprite;
         // Debugger.Launch();
         Lighten = helper.Content.Cards.RegisterTrait("kelsey.lighten", new CardTraitConfiguration()
         {
-            Icon = (State s, Card? card) => lightenTraitSpr,
+            Icon = (State s, Card? card) => LightenTraitSpr,
             Name = AnyLocalizations.Bind(["traits", "lighten", "name"]).Localize,
             Renderer = null, // (State s, Card? card, Vec vec) => false,
             Tooltips = (State s, Card? card) => [new GlossaryTooltip($"ACardCost")
             {
-                Icon = lightenTraitSpr,
+                Icon = LightenTraitSpr,
                 Title = Localizations.Localize(["traits", "lighten", "name"]),
                 TitleColor = Colors.cardtrait,
                 Description = Localizations.Localize(["traits", "lighten", "desc"])
@@ -157,7 +157,8 @@ internal class ModEntry : SimpleMod
 
             DefaultCardArt = StableSpr.cards_colorless,
             BorderSprite = CarterFrame,
-            Name = AnyLocalizations.Bind(["character", "name"]).Localize
+            Name = AnyLocalizations.Bind(["character", "name"]).Localize,
+            ShineColorOverride = args => DB.decks[args.Card.GetMeta().deck].color.normalize().gain(0.5)
         });
 
         RegisterAnimation(package, "neutral", "assets/Animation/carter_neutral_", 4);
@@ -208,6 +209,7 @@ internal class ModEntry : SimpleMod
                     new BasicShieldColorless()
                 ]
             },
+            ExeCardType = typeof(CarterExe),
             Description = AnyLocalizations.Bind(["character", "desc"]).Localize
         });
 

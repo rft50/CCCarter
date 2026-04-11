@@ -11,5 +11,10 @@
       "UniqueName": "Shockah.Kokoro",
       "Version": "1.12.1"
     }
-  ]
+  ],
+  "UpdateChecks": {
+    "GitHub": {
+      "Repository": "rft50/CCCarter"
+    }
+  }
 }
