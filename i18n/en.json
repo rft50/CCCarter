@@ -59,8 +59,8 @@
     },
     "GlitzAndGlam": {
       "name": "Glitz and Glam",
-      "desc": "Attack for <c=boldPink>{{cur}}</c>. Gain <c=boldPink>{{cur}}</c> shield. On draw, add {{drw}}. On play, reduce to {{bse}}.",
-      "descB": "Attack for <c=boldPink>{{cur}}</c>. Gain <c=boldPink>{{cur}}</c> shield. On draw, add {{drw}}. On play, reduce by 1."
+      "desc": "Attack for <c=boldPink>{{dmg}}</c>. Gain <c=boldPink>{{sld}}</c> shield. On draw, add {{drw}}. On play, reduce to {{bse}}.",
+      "descB": "Attack for <c=boldPink>{{dmg}}</c>. Gain <c=boldPink>{{sld}}</c> shield. On draw, add {{drw}}. On play, reduce by 1."
     },
     "Grandstand": {
       "name": "Grandstand"
@@ -106,7 +106,7 @@
     },
     "FoldedCorner": {
       "name": "FOLDED CORNER",
-      "desc": "Every 4 times you play a Carter card gain 1 <c=status>STACK</c>."
+      "desc": "Every 4 times you play a <c=e075ff>Carter</c> card, gain 1 <c=status>STACK</c>."
     },
     "MagicGloves": {
       "name": "MAGIC GLOVES",
@@ -139,7 +139,7 @@
       },
       "Riggs": {
         "name": "GOLD CARD",
-        "desc": "Whenever you play a Riggs card and a Carter card in the same turn, gain 1 <c=status>DRAW NEXT TURN</c>."
+        "desc": "Whenever you play a <c=riggs>Riggs</c> card and a <c=e075ff>Carter</c> card in the same turn, gain 1 <c=status>DRAW NEXT TURN</c>."
       },
       "Peri": {
         "name": "GUN OIL",

@@ -76,7 +76,7 @@ public class CardThrow : Card, IRegisterable
     {
         return new CardData
         {
-            cost = upgrade == Upgrade.A ? 2 : 3,
+            cost = upgrade == Upgrade.A ? 1 : 2,
             exhaust = upgrade == Upgrade.B,
             description = ModEntry.Instance.Localizations.Localize(["card", "CardThrow", upgrade == Upgrade.B ? "descB" : "desc"], new { damage = GetDmg(state, 2) })
         };

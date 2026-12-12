@@ -36,7 +36,7 @@ public class TrickDraw : Card, IRegisterable
             },
             new AStatus {
                 status = Status.drawNextTurn,
-                statusAmount = upgrade == Upgrade.B ? 3 : 1,
+                statusAmount = upgrade == Upgrade.B ? 2 : 1,
                 targetPlayer = true
             }
         ];

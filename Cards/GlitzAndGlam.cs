@@ -71,8 +71,8 @@ public class GlitzAndGlam : Card, IRegisterable
         return new CardData
         {
             cost = 1,
-            description = upgrade == Upgrade.B ? ModEntry.Instance.Localizations.Localize(["card", "GlitzAndGlam", "descB"], new { cur = GetEffectValue(), drw = OnDrawAdd() }) :
-                ModEntry.Instance.Localizations.Localize(["card", "GlitzAndGlam", "desc"], new { cur = GetEffectValue(), drw = OnDrawAdd(), bse = upgrade == Upgrade.A ? 1 : 0 })
+            description = upgrade == Upgrade.B ? ModEntry.Instance.Localizations.Localize(["card", "GlitzAndGlam", "descB"], new { dmg = GetDmg(state, GetEffectValue()), sld = GetEffectValue(), drw = OnDrawAdd() }) :
+                ModEntry.Instance.Localizations.Localize(["card", "GlitzAndGlam", "desc"], new { dmg = GetDmg(state, GetEffectValue()), sld = GetEffectValue(), drw = OnDrawAdd(), bse = upgrade == Upgrade.A ? 1 : 0 })
         };
     }
 

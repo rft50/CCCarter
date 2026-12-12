@@ -35,7 +35,7 @@ public class Flourish : Card, IRegisterable, IHasCustomCardTraits
     {
         return [
             new AAttack {
-                damage = GetDmg(s, upgrade == Upgrade.None ? 1 : 2),
+                damage = GetDmg(s, 1),
                 stunEnemy = upgrade == Upgrade.B
             },
             new AMove {
@@ -43,8 +43,8 @@ public class Flourish : Card, IRegisterable, IHasCustomCardTraits
                 targetPlayer = true
             },
             new AAttack {
-                damage = GetDmg(s, upgrade == Upgrade.B ? 2 : 1),
-                stunEnemy = true
+                damage = GetDmg(s, 1),
+                stunEnemy = upgrade == Upgrade.B
             },
         ];
     }
@@ -54,7 +54,7 @@ public class Flourish : Card, IRegisterable, IHasCustomCardTraits
         return new CardData
         {
             cost = upgrade == Upgrade.B ? 3 : 2,
-            flippable = true,
+            flippable = upgrade == Upgrade.A,
             art = flipped ? left : right
         };
     }

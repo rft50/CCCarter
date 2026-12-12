@@ -32,9 +32,18 @@ public class ACardCost : CardAction
             browseAction = new AMultiBrowseListActions { actions = actions },
             allowCancel = optional
         };
-        if (cardBrowse.GetCardList(g).Count == 0)
+        var cardList = cardBrowse.GetCardList(g);
+        if (cardList.Count == 0)
         {
             timer = 0.0;
+            return null;
+        }
+        if (cardList.Count == count)
+        {
+            timer = 0.0;
+            var action = new AMultiBrowseListActions { actions = actions };
+            ModEntry.Instance.KokoroApiV2.MultiCardBrowse.SetSelectedCards(action, cardList);
+            c.QueueImmediate(action);
             return null;
         }
         count = Math.Min(count, cardBrowse.GetCardList(g).Count);

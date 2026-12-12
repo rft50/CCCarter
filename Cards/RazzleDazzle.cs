@@ -61,8 +61,8 @@ public class RazzleDazzle : Card, IRegisterable
         return new CardData
         {
             cost = 2,
-            description = upgrade != Upgrade.A ? ModEntry.Instance.Localizations.Localize(["card", "RazzleDazzle", "desc"], new { cur = value, drw = OnDrawAdd(), bse = OnPlaySet() }) :
-            ModEntry.Instance.Localizations.Localize(["card", "RazzleDazzle", "descA"], new { cur = value, drw = OnDrawAdd() })
+            description = upgrade != Upgrade.A ? ModEntry.Instance.Localizations.Localize(["card", "RazzleDazzle", "desc"], new { cur = GetDmg(state, value), drw = OnDrawAdd(), bse = OnPlaySet() }) :
+            ModEntry.Instance.Localizations.Localize(["card", "RazzleDazzle", "descA"], new { cur = GetDmg(state, value), drw = OnDrawAdd() })
         };
     }
 
